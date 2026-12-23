@@ -1,5 +1,20 @@
 # TinyGPT 中三語言模型實驗室
 
+[**進入互動課堂**](https://flyertea.github.io/tinygpt-classroom/)　·　[粵語影片](https://flyertea.github.io/tinygpt-classroom/video/TinyGPT-HK.mp4)　·　[普通話影片](https://flyertea.github.io/tinygpt-classroom/video/TinyGPT-CN.mp4)　·　[雙語講稿和字幕](video/)　·　[35 分鐘教案](LESSON.md)
+
+下雨天，小明出門前會帶……先讓學生猜一個字，再把「下雨天」換成「大晴天」。接下來用影片裏的四句實驗，讓學生親手改變模型的預測。
+
+影片用實際運行的模型數值和操作畫面，配合合成旁白、繁體中文字幕及九個章節。可直接在線播放，或[下載完整教學包](https://github.com/flyertea/tinygpt-classroom/archive/refs/heads/main.zip)，解壓後打開 **index.html**。影片和六個實驗均可離線使用。離線閱讀練習時，請直接開啟資料夾中的 Markdown 檔案。
+
+| 瀏覽器實驗 | 配套材料 |
+|---|---|
+| [改語料和訓練模型](https://flyertea.github.io/tinygpt-classroom/Train.html) | [課堂活動與參考](LESSON.md) |
+| [詞嵌入和向量距離](https://flyertea.github.io/tinygpt-classroom/Embedding.html) | [課堂活動與參考](EMBEDDING.md) |
+| [注意力與 Q、K、V](https://flyertea.github.io/tinygpt-classroom/Attention.html) | [課堂活動與參考](ATTENTION.md) |
+| [完整 Transformer](https://flyertea.github.io/tinygpt-classroom/Transformer.html) | [課堂活動與參考](TRANSFORMER.md) |
+| [損失和反向傳播](https://flyertea.github.io/tinygpt-classroom/Backward.html) | [課堂活動與參考](BACKWARD.md) |
+| [溫度和抽樣](https://flyertea.github.io/tinygpt-classroom/Generate.html) | [課堂活動與參考](GENERATION.md) |
+
 **直接開啟 [本機訓練室 Train.html](Train.html)**。只需把這個檔案發給學生，用新版 Chrome 打開即可離線訓練。原有的 [推論示例](example/TinyGPT.html) 也可以單獨使用。
 
 這是一個以 GPT 架構示範大型語言模型原理的微型語言模型。它由隨機權重開始，以自編繁體中文短句訓練，適合研究下一個詞元、因果注意力、損失及抽樣。模型只熟悉少數校園和天氣句式，沒有對話、搜尋或查證能力。實驗不需要 API 金鑰或下載預訓練模型。

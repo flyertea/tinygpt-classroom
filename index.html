@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TinyGPT 中三電腦科｜電腦怎樣猜下一個字？</title>
+<meta name="description" content="約五分鐘的粵語及普通話示範，配繁體字幕。用六個離線實驗親手訓練一個微型語言模型。">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f7fa;color:#122540;font:17px/1.65 system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif}
+header{background:#081225;color:#fff;padding-bottom:32px}main,nav,.shell,footer{width:min(1240px,91%);margin:auto}
+nav,nav>div,.row,footer{display:flex;align-items:center;gap:22px;justify-content:space-between;flex-wrap:wrap}
+nav{height:80px;border-bottom:1px solid #29364e}
+nav strong{font-size:23px;display:flex;align-items:center;gap:10px}
+svg{width:33px}a{color:inherit;text-underline-offset:4px}nav a{text-decoration:none;font-weight:600;font-size:15px;color:#c8d7f1}
+a:hover,nav a:hover{color:#0a927a}header a:hover{color:#60e4be}
+.shell{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(272px,1fr);align-items:start;gap:4%;margin-top:30px}
+video{width:100%;display:block;aspect-ratio:16/9;background:#0d1930;border-radius:14px;box-shadow:0 8px 38px #0002}
+.row{margin-top:18px;gap:12px;font-size:14px;color:#becde2}.switch{display:flex;gap:4px;padding:4px;background:#1d2e48;border-radius:11px}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+.switch button{font-size:15px;padding:7px 16px;font-weight:650;border-radius:8px}
+.switch button[aria-pressed=true]{background:#65e9c5;color:#072536}
+.links{display:flex;gap:16px}aside small{color:#6ce6c6;font-weight:600;letter-spacing:.08em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.06vw,30px);line-height:1.4;margin:.25em 0 .45em;letter-spacing:-.03em}
+aside p{color:#becde2;font-size:15px;margin-bottom:16px}
+#chapters{display:grid;gap:2px}#chapters button{display:flex;gap:20px;text-align:left;align-items:center;font-size:16px;padding:7px 14px;line-height:1.55;border-radius:7px}time{font:14px ui-monospace,monospace;color:#a1b6d8}
+#chapters button:hover{background:#182945}#chapters button[aria-current=true]{color:#62ecca;background:#10343e;font-weight:650}button[aria-current=true] time{color:inherit}
+main{padding:44px 0 30px}h2{font-size:28px}main p,footer{color:#546681}main>p{margin-top:5px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);margin:24px auto 32px}
+article{border:1px solid #dce4ed;background:white;border-radius:15px;padding:22px 24px;display:flex;flex-direction:column;align-items:start}
+article>a:first-child{text-decoration:none;flex:1;width:100%}h3{font-size:22px;margin:8px 0 4px}article p{font-size:16px}
+article b{color:#00735f;font-size:15px;letter-spacing:.025em}article b:after{content:'↗';float:right;font-size:20px}
+article>a:last-child{font-size:14px;color:#30528e;margin-top:20px}
+article:hover{border-color:#7ab8b3}.task{background:#dff5ed;padding:24px 28px;border-radius:16px}
+.task p{color:#224740}.task a{font-weight:600;color:#056657}
+footer{padding:0 0 48px;font-size:15px}footer>div{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:940px){.shell{display:flex;flex-direction:column;gap:24px}.screen,aside{width:100%}#chapters{grid-template-columns:repeat(3,1fr)}#chapters button{font-size:14px;padding:8px;gap:10px}.grid{grid-template-columns:1fr 1fr}nav{height:66px}}
+@media(max-width:625px){.grid{grid-template-columns:1fr}nav strong{font-size:19px}nav,nav>div{gap:12px}nav a{font-size:14px}.row{margin-top:12px}.links{gap:10px}.switch button{font-size:14px;padding:6px 10px}.shell{margin-top:16px}#chapters{grid-template-columns:1fr 1fr}#chapters button{font-size:14px;padding:8px 5px;gap:6px}time{font-size:12px}article{padding:18px}main{padding:28px 0}h2{font-size:24px}footer{gap:10px}}
+@media(max-width:370px){#chapters{grid-template-columns:1fr}nav div a:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<nav><strong><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M4 11v10M13 5v22M22 3v26M31 9v14" stroke="#55e2bf" stroke-width="5" stroke-linecap="round"/></svg>TinyGPT</strong><div><a href="#labs">六個實驗</a><a href="https://github.com/flyertea/tinygpt-classroom">GitHub ↗</a></div></nav>
+<div class="shell">
+<div class="screen">
+<video controls playsinline preload="metadata" poster="video/cover.jpg" src="video/TinyGPT-HK.mp4" aria-label="電腦怎樣猜下一個字？粵語版">請下載下方 MP4 影片。</video>
+<div class="row"><div class="switch" role="group" aria-label="選擇旁白"><button data-id="HK" aria-pressed="true">粵語</button><button data-id="CN" aria-pressed="false">普通話</button></div><div class="links"><a id="mp4" download href="video/TinyGPT-HK.mp4">下載影片</a><a id="srt" download href="video/TinyGPT-HK.srt">字幕 SRT</a></div></div>
+</div>
+<aside>
+<small>中三電腦科　／　生成式 AI</small>
+<h1>電腦怎樣猜下一個字？</h1>
+<p>看模型怎樣接寫「下雨天，小明出門前會帶……」。點選章節，跟着畫面做實驗。</p>
+<div id="chapters" role="group" aria-label="影片章節"></div>
+</aside></div>
+</header>
+<main id="labs">
+<h2>親手訓練一個微型語言模型</h2>
+<p>實驗在瀏覽器內運算，毋須登入。從第一個實驗開始，或直接選擇想研究的問題。</p>
+<div class="grid">
+<article><a href="Train.html"><b>01　訓練室</b><h3>改兩個字，答案會變嗎？</h3><p>在四句短文裏改寫「雨傘」，重新訓練，觀察損失曲線和下一字機率。</p></a><a href="https://github.com/flyertea/tinygpt-classroom/blob/main/README.md">訓練步驟與參考結果</a></article>
+<article><a href="Embedding.html"><b>02　詞嵌入</b><h3>「雨」怎樣變成 64 個數？</h3><p>從詞元編號查表，比較兩個向量的距離，再看看同一個字換了位置會怎樣。</p></a><a href="https://github.com/flyertea/tinygpt-classroom/blob/main/EMBEDDING.md">練習與教師參考</a></article>
+<article><a href="Attention.html"><b>03　注意力</b><h3>讀到「帶」時，模型看哪裏？</h3><p>點選熱圖，跟着 Q、K、V 的數值計算權重，找出模型不能偷看的位置。</p></a><a href="https://github.com/flyertea/tinygpt-classroom/blob/main/ATTENTION.md">練習與教師參考</a></article>
+<article><a href="Transformer.html"><b>04　Transformer</b><h3>四個頭怎樣合併結果？</h3><p>追蹤多頭注意力、殘差連接、層正規化和前饋網絡，直到得出下一字的機率。</p></a><a href="https://github.com/flyertea/tinygpt-classroom/blob/main/TRANSFORMER.md">練習與教師參考</a></article>
+<article><a href="Backward.html"><b>05　反向傳播</b><h3>猜錯以後，模型怎樣學？</h3><p>由正確字的機率計算損失，追蹤梯度，比較更新前後的權重和嵌入向量。</p></a><a href="https://github.com/flyertea/tinygpt-classroom/blob/main/BACKWARD.md">練習與教師參考</a></article>
+<article><a href="Generate.html"><b>06　文本生成</b><h3>每次都會選第一名嗎？</h3><p>調整溫度、Top-K 和 Top-P，固定前文重抽一百次，比較預測與實測比例。</p></a><a href="https://github.com/flyertea/tinygpt-classroom/blob/main/GENERATION.md">練習與教師參考</a></article>
+</div>
+<section class="task"><h3>下課前，試着解釋這個現象</h3><p>打開<a href="Generate.html">文本生成</a>，設定溫度為 1、Top-P 為 1，固定前文。先把 Top-K 設為 1，抽 10 次。再設為 3，抽 100 次。為甚麼第二輪抽得最多的字，未必剛好符合預測的百分比？</p></section>
+</main>
+<footer><span>繁體中文字幕　·　粵語及普通話合成旁白</span><div><a href="https://github.com/flyertea/tinygpt-classroom/blob/main/LESSON.md">35 分鐘教案</a><a href="https://github.com/flyertea/tinygpt-classroom/tree/main/video">講稿與時間表</a><a href="https://github.com/flyertea/tinygpt-classroom/archive/refs/heads/main.zip">下載完整教學包</a></div></footer>
+<script>
+const times={HK:[0,14.6,40.2,77.8,122.3,169.3,207.4,239.1,290.4,316.5],CN:[0,13.4,36.6,70.1,110.9,155.1,189.6,218.5,267.4,291.5]};
+const names=['猜字挑戰','預測下一個字','詞元與嵌入','注意力機制','Transformer','反向傳播','動手訓練','抽樣與生成','課堂挑戰'];
+const movie=document.querySelector('video'),choices=document.querySelectorAll('.switch button'),list=document.querySelector('#chapters');
+let lang='HK';
+function stamp(t){return [Math.floor(t/60),Math.floor(t%60)].map(x=>String(x).padStart(2,'0')).join(':')}
+function chapter(){return Math.max(0,names.reduce((a,_,i)=>movie.currentTime>=times[lang][i]?i:a,0))}
+function update(){const n=chapter();Array.from(list.children).forEach((el,i)=>el.setAttribute('aria-current',i===n))}
+function play(){movie.play().catch(()=>{})}
+function menu(){
+ list.replaceChildren();
+ names.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<time>'+stamp(times[lang][i])+'</time>'+s;b.onclick=()=>{movie.currentTime=times[lang][i];play()};list.append(b)});
+ update()
+}
+movie.ontimeupdate=update;
+choices.forEach(btn=>btn.onclick=()=>{
+ const id=btn.dataset.id;if(id===lang)return;
+ const n=chapter(),t=times[lang],ratio=(movie.currentTime-t[n])/(t[n+1]-t[n]),resume=!movie.paused;
+ lang=id;const next=times[id],seek=next[n]+ratio*(next[n+1]-next[n]);
+ choices.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+ const path='video/TinyGPT-'+id;
+ movie.src=path+'.mp4';movie.setAttribute('aria-label','電腦怎樣猜下一個字？'+btn.textContent+'版');
+ document.querySelector('#mp4').href=movie.src;document.querySelector('#srt').href=path+'.srt';
+ movie.onloadedmetadata=()=>{movie.onloadedmetadata=null;if(seek>0)movie.currentTime=seek;update()};
+ menu();if(resume)play()
+});
+menu()
+</script>
+</body></html>
