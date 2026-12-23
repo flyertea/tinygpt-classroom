@@ -1,0 +1,89 @@
+{
+  "test_sentences": 24,
+  "distinct_prompts": 4,
+  "bigram_counts": {
+    "水": 104,
+    "圍": 106,
+    "雨": 102,
+    "外": 104
+  },
+  "bigram_choice": "圍",
+  "initial": {
+    "step": 0,
+    "loss": 4.99082,
+    "cases": [
+      {
+        "prompt": "下雨天，小明出門前會帶",
+        "expected": "雨傘",
+        "top": "午",
+        "prob": 0.009962,
+        "correct": false,
+        "sample": "下雨天，小明出門前會帶畔上學外花站邊六文下場架下在看步壺澄試。試練找向頭彩再再跳球訓美"
+      },
+      {
+        "prompt": "大晴天，小明出門前會帶",
+        "expected": "水壺",
+        "top": "午",
+        "prob": 0.009776,
+        "correct": false,
+        "sample": "大晴天，小明出門前會帶畔上學外花站邊六文下場架下在看步壺澄試。試練找向頭彩再再跳球訓美"
+      },
+      {
+        "prompt": "大風天，小明出門前會帶",
+        "expected": "外套",
+        "top": "午",
+        "prob": 0.009874,
+        "correct": false,
+        "sample": "大風天，小明出門前會帶畔上學外花站邊六文下場架下在看步壺澄試。試練找向頭彩再再跳球訓美"
+      },
+      {
+        "prompt": "寒冷天，小明出門前會帶",
+        "expected": "圍巾",
+        "top": "午",
+        "prob": 0.009781,
+        "correct": false,
+        "sample": "寒冷天，小明出門前會帶畔上學外花種邊六文下場架下在看步壺澄試。試練找向頭彩再再跳球訓美"
+      }
+    ],
+    "hits": 0
+  },
+  "best": {
+    "step": 600,
+    "loss": 0.56248,
+    "cases": [
+      {
+        "prompt": "下雨天，小明出門前會帶",
+        "expected": "雨傘",
+        "top": "雨",
+        "prob": 0.991521,
+        "correct": true,
+        "sample": "下雨天，小明出門前會帶雨傘，再走到車站。"
+      },
+      {
+        "prompt": "大晴天，小明出門前會帶",
+        "expected": "水壺",
+        "top": "水",
+        "prob": 0.987875,
+        "correct": true,
+        "sample": "大晴天，小明出門前會帶水壺，再走到車站。"
+      },
+      {
+        "prompt": "大風天，小明出門前會帶",
+        "expected": "外套",
+        "top": "外",
+        "prob": 0.997572,
+        "correct": true,
+        "sample": "大風天，小明出門前會帶外套，再走到車站。"
+      },
+      {
+        "prompt": "寒冷天，小明出門前會帶",
+        "expected": "圍巾",
+        "top": "圍",
+        "prob": 0.997046,
+        "correct": true,
+        "sample": "寒冷天，小明出門前會帶圍巾，再走到車站。"
+      }
+    ],
+    "hits": 4
+  }
+}

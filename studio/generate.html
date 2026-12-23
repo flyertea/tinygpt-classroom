@@ -1,0 +1,72 @@
+<div id="gen" class="wrap" hidden>
+ <div id="gError" role="alert"></div>
+ <div class="tTop">
+  <div class="tEntry"><input id="gText" aria-label="句子開頭" spellcheck="false" placeholder="輸入句子開頭，留空從開頭符號生成" value="今天，小明在電腦室">
+   <select id="gExample" aria-label="切換示例"><option value="">換個例子</option><option value="classroom">電腦室活動</option><option value="rain">雨天帶甚麼</option><option value="place">放學目的地</option><option value="blank">從空白開始</option><option value="corpus">從語料取句</option><option value="prompt">用訓練頁提示</option></select>
+  </div>
+  <div class="scrubber"><span id="gBase"></span><button id="gStart">起點</button><input type="range" min="0" id="gRange" aria-label="選取模型快照"><button id="gEnd">最新</button><button id="gHold" hidden>暫停訓練</button></div>
+ </div>
+ <div id="gWarn" role="alert"></div>
+ <div id="gValid">
+  <section id="gOutput">
+   <div class="row"><div class="gSentence" id="gSentence"></div><div class="gActions">
+    <button id="gReset">重來</button><button id="gUndo">退一步</button><button id="gAuto">▶ 連續生成</button><button id="gCommit" class="primary">生成一個詞元</button>
+   </div></div>
+   <small id="gStatus" role="status"></small>
+  </section>
+  <div id="gGrid">
+   <section id="gParams">
+    <div class="row"><h2>抽樣設定</h2><button id="gDefaults" class="flat">還原設定</button></div>
+    <div class="gCtrl">
+     <label for="gTemp">Temperature　溫度 <output id="gTVal"></output></label>
+     <input type="range" id="gTemp" min="0" max="2.5" value="1.2" step=".05">
+     <div class="gEnds"><span>0　取最高分</span><span>2.5　更平均</span></div>
+     <small id="gTempNote"></small>
+    </div>
+    <div class="gCtrl">
+     <label for="gK">Top-K　保留前 K 名 <input id="gKNum" type="number" min="0" step="1" value="4" aria-label="輸入 K"></label>
+     <input type="range" id="gK" min="0" value="4" step="1">
+     <div class="gEnds"><span>0　不限制</span><span id="gKMax"></span></div>
+     <small id="gKNote"></small>
+    </div>
+    <div class="gCtrl">
+     <label for="gP">Top-P　累積機率門檻 <output id="gPVal"></output></label>
+     <input type="range" id="gP" min=".01" max="1" step=".01" value=".80">
+     <div class="gEnds"><span>0.01</span><span>1　不限制</span></div>
+     <small id="gPNote"></small>
+    </div>
+    <div class="gSeed"><label for="gSeed">隨機種子</label><input id="gSeed" type="number" min="0" max="999999" value="42" step="1"><button id="gDraw">再抽一次</button></div>
+    <small>調參時保留同一個抽樣數。更改種子、提示或模型快照會重新開始。</small>
+    <button id="gCompare">用同一組隨機數比較接寫 ↓</button>
+   </section>
+   <section id="gMain">
+    <div class="row"><h2 id="gHeading">下一個詞元如何選出來？</h2><button class="flat" id="gMore">查看全部候選</button></div>
+    <div id="gPipeline"><button>1　模型</button><button>2　溫度</button><button>3　Top-K</button><button>4　Top-P</button><button>5　抽樣</button></div>
+    <div id="gTable"></div>
+    <div class="gWalk">
+     <div class="row"><b id="gTitle"></b><div class="gActions"><button id="gBack" aria-label="上一步">←</button><span id="gCount"></span><button id="gNext">下一步 →</button></div></div>
+     <p id="gExplain"></p><div id="gCalc"></div>
+    </div>
+    <div class="row gDrawHead"><b>抽樣區間</b><span id="gMatch"></span></div>
+    <div id="gBucket"><div id="gSegments"></div><div id="gMarker"></div></div>
+    <label for="gU" class="gU"><span>0</span><input type="range" min="0" max=".999999" step=".000001" id="gU" aria-label="手動移動抽樣數"><span>1</span></label>
+    <small id="gInterval"></small>
+   </section>
+  </div>
+  <section id="gRace" hidden>
+   <div class="row"><h2>同一個開頭，六種接寫</h2><button id="gClose">收起</button></div>
+   <p id="gRaceGuide"></p><div id="gRaceData"></div>
+  </section>
+  <details id="gRepeat">
+   <summary>機率實驗　33% 代表每三次必定抽中一次嗎？</summary>
+   <div id="gTrials" class="gActions"><button value="10">抽 10 次</button><button value="100">抽 100 次</button><button value="1000">抽 1,000 次</button><button value="10000">抽 10,000 次</button></div>
+   <p id="gRepeatNote"></p><div id="gRepeatData"></div>
+   <small>每次抽樣都是獨立試驗。增加次數通常令比例更接近理論機率，但不保證每次都比上次接近。這個實驗不會改變上方接寫結果。</small>
+  </details>
+  <section id="gHistory" hidden>
+   <div class="row"><h2>生成紀錄</h2><small>按步數可回到當次抽樣前，重新選擇。</small></div>
+   <div id="gHistoryData"></div>
+  </section>
+  <div class="row gFoot"><small>本頁使用模型的原始分數。排除填充、開頭與未知符號，保留結尾。調整抽樣不會訓練或改寫模型。</small><button id="gExport">匯出生成紀錄 JSON</button></div>
+ </div>
+</div>

@@ -1,0 +1,78 @@
+#goAtt{color:#304bbe;background:#eef1ff;border-color:#d4dcfc}
+#att{--q:#3452cc;--k:#007969;--v:#98401b;padding:18px 0;color:var(--ink)}
+#att .row,header nav.flex{flex-wrap:wrap}
+.att-top,.att-entry,.att-select,.att-pair,.att-toolbar{display:flex;gap:8px;align-items:center}
+.att-top{justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.att-entry{flex:1;min-width:min(100%,375px)}.att-entry input{min-width:90px;flex:1;font-size:16px;font-weight:550}
+#att select{font-weight:550}#att .scrubber{color:#334dbd;font-weight:550}
+#attWarning:not(:empty),#attError:not(:empty){background:#fff3dc;color:#914b20;border-radius:10px;padding:14px;margin-bottom:12px}
+#attPanels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.19fr);gap:16px;align-items:start}
+#att p,#attSummary{font-size:15px;color:#445973;line-height:1.67;margin:10px 0 14px}
+.att-key{font-size:12px;color:#4e637c;display:flex;gap:6px;align-items:center}
+.att-key i{display:block;width:87px;height:10px;border-radius:3px;background:linear-gradient(to right,#f1f5fe,#9eabea,#2741b9)}
+.att-scroll{overflow:auto;max-height:clamp(300px,48vh,520px);margin:10px 0;scrollbar-width:thin}
+#attMap{display:grid;gap:2px;align-content:start;width:100%;max-width:var(--max);min-width:var(--min);margin:auto}
+#attMap button,#attMap span{font-size:13px;display:flex;justify-content:center;align-items:center;position:relative;border:0;border-radius:4px;padding:0;min-height:0;aspect-ratio:1}
+#attMap button{background:#f1f5fd}#attMap button.masked{background:repeating-linear-gradient(135deg,#f8f9fc 0 4px,#e5eaf2 4px 5px)}
+#attMap button.qrow{box-shadow:inset 0 -2px 0 #5a6eee}
+#attMap button.selected,#attMap button:hover{outline:2px solid #14274c;outline-offset:-2px;z-index:1}
+#attMap button.selected:after{content:"";width:28%;aspect-ratio:1;border-radius:100%;background:white;border:2px solid #14274c}
+#attMap .qa,#attMap .ka{position:sticky;z-index:2;font-weight:650;background:#fff}
+#attMap .qa{left:0}#attMap .ka{top:0}
+#attMap .qa.active{background:var(--q);color:white}#attMap .ka.active{background:var(--k);color:white}
+#attMap .origin{color:#5c6d89;font-size:10px}
+.att-pair{justify-content:space-between;flex-wrap:wrap;margin:16px 0 9px;font-size:14px}
+.att-pair label{font-weight:600}.att-pair select{max-width:130px;padding:5px 9px}
+#attPct{font-size:22px;color:var(--q);font-variant-numeric:tabular-nums}
+#att .qcol{color:var(--q)}#att .kcol{color:var(--k)}#att .vcol{color:var(--v)}
+.att-note,.att-formula{padding:11px 14px;background:#f3f6fc;border-radius:9px;line-height:1.65;overflow-wrap:anywhere}
+.att-note{font-size:14px;color:#405775}
+#attTabs{display:flex;gap:4px;background:#f2f5fb;padding:4px;border-radius:10px;margin-bottom:18px}
+#attTabs button{flex:1;padding:7px 1px;border:none;background:transparent;color:#546884;font-size:14px}
+#attTabs button[aria-pressed=true]{background:var(--q);color:white;box-shadow:0 2px 4px #19366315}
+#attRight{display:flex;flex-direction:column}#attStage{flex:1}
+.att-vector{margin:12px 0 14px}.att-vector h3{font-size:15px;font-weight:650;margin-bottom:6px}
+.att-values{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.att-values button{font:500 clamp(11px,1vw,14px)/1.9 ui-monospace,monospace;border:0;padding:1px 0;border-radius:4px}
+.att-values button.active,.att-values button:hover{outline:2px solid currentColor;outline-offset:-2px}
+.att-formula{font:14px/1.7 ui-monospace,monospace;white-space:pre-line;margin:10px 0 12px}
+#att details>summary{cursor:pointer;font-weight:550;color:#324bab;margin:10px 0}
+.att-nav{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+#attCount{font-size:13px;color:#536985}
+.att-bottom{margin:13px 0;gap:10px}.att-bottom small{max-width:70%}.att-try{padding:0 4px}
+.att-table{max-height:337px;overflow:auto;margin:12px 0;font:13px/1.55 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.att-table table{border-spacing:0;width:100%;white-space:nowrap;text-align:right}
+.att-table th,.att-table td{padding:5px 8px;border-bottom:1px solid #e8edf6}
+.att-table th{position:sticky;top:0;background:#f1f5fc;color:#445a75;z-index:1;text-align:right}
+.att-table td:first-child,.att-table th:first-child{text-align:left}
+.att-table tr.active{color:#2642a5;background:#e8efff;font-weight:600}
+.att-table tr.future{color:#788494;background:#f7f8fb}
+.att-table tr.future.active{background:#f7ecd9;color:#8c431e}
+.att-table button{padding:0 4px;font-size:13px;border:0;color:inherit;background:transparent;text-decoration:underline}
+.att-table .mini{display:inline-block;vertical-align:middle;width:64px;height:9px;margin:0 8px;background:#dae3f8;border-radius:4px}
+.mini i{height:100%;display:block;background:var(--q);border-radius:4px}
+.att-toolbar{justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.att-toolbar select{padding:4px 6px}
+@media(min-width:901px) and (max-height:850px){#att{padding-top:10px}.att-top{margin-bottom:10px}#attTabs{margin-bottom:12px}#att p{margin:8px 0 10px}.att-vector{margin:9px 0}.att-nav{margin-top:12px;padding-top:10px}}
+@media(max-width:1100px){#attPanels{gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.att-top{gap:8px}.att-top .scrubber input{width:100px}.att-values button{font-size:10px}.att-pair label{font-size:13px}#attPct{font-size:18px}}
+@media(max-width:900px){#attPanels{display:flex;flex-direction:column}#attPanels>section{width:100%}.att-values button{font-size:13px}.att-bottom small{max-width:100%}#attMap{max-width:min(420px,var(--max))}.att-scroll{max-height:400px}header .wrap{flex-wrap:wrap}}
+@media(max-width:540px){#att{padding-top:10px}.att-entry{flex-wrap:wrap}.att-entry input{flex-basis:100%}#attTabs button{font-size:12px}.att-values button{font-size:clamp(9px,2.65vw,12px)}.att-formula{font-size:13px}.att-pair{gap:4px}.att-pair select{padding:4px}#att .scrubber{font-size:13px}.att-table th,.att-table td{padding:5px}.att-nav button{font-size:13px}.att-table{font-size:12px}#att p{font-size:14px}}
+/* Fit the complete classroom example without cropping its selected row. */
+#attMap{max-width:min(var(--max),clamp(325px,47vh,505px))}
+#attMap button,#attMap span{align-self:start;width:100%}
+#attMap .origin{position:sticky;left:0;top:0;background:white;z-index:3}
+#attMap .qa,#attMap .ka{z-index:2}
+#attMap button.qrow:not(.masked){box-shadow:inset 0 -2px 0 #4055ce}
+#attMap button.masked.qrow{box-shadow:inset 0 -1px 0 #bec7e9}
+#attMap button.selected{outline-offset:-1px}
+@media(max-width:900px){#attMap{max-width:min(390px,var(--max))}}
+@media(max-width:400px){#attMap{gap:1px}}
+@media(max-width:540px){
+ .att-table .mini{width:30px;margin:0 4px}
+ .att-table table{font-size:11.5px}
+ .att-table button{font-size:12px}
+ .att-table td,.att-table th{padding:6px 3px}
+ .att-pair label{font-size:12px}
+ .att-pair label select{padding:4px 2px}
+}
+@media(max-width:365px){.att-table .mini{display:none}}

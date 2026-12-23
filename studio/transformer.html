@@ -1,0 +1,25 @@
+<div class="wrap" id="tf" hidden>
+ <div id="tfError" role="alert"></div>
+ <div class="tTop">
+  <div class="tEntry"><input id="tfText" value="下雨天，小明出門前會帶" aria-label="輸入前文" maxlength="47" spellcheck="false"><button id="tfExample">示例</button><button id="tfPrompt">用提示</button></div>
+  <div class="scrubber"><span id="tfStep"></span><button id="tfStart">起點</button><input type="range" min="0" id="tfRange" aria-label="模型權重快照"><button id="tfEnd">最新</button><button id="tfPause" hidden>暫停</button></div>
+ </div>
+ <p id="tfWarning" role="status"></p>
+ <div id="tfValid">
+  <div class="tContext"><span>點選預測位置</span><div id="tfStrip"></div><span class="tArrow">→</span><button id="tfResult"></button></div>
+  <div id="tfLayout">
+   <section id="tfRail">
+    <div class="row"><h2>計算流程</h2><span id="tfCount"></span></div>
+    <div id="tfSteps"></div>
+    <button id="tfTheory">語意距離從哪裏來？</button>
+   </section>
+   <section id="tfMain">
+    <div class="row"><span id="tfBadge"></span><div class="flex"><label for="tfDim">追蹤維度</label><select id="tfDim"></select></div></div>
+    <h2 id="tfHeading"></h2><p id="tfIntro"></p>
+    <div id="tfWork"></div>
+    <div class="tPager"><button id="tfPrev">← 上一步</button><span id="tfTrack"></span><button id="tfNext" class="primary"></button></div>
+   </section>
+  </div>
+ </div>
+ <div class="row tBottom"><small>每格代表一個數值。橙色為負，藍色為正，色深按同一組的絕對值縮放。計算使用未取整的數值。</small><button id="tfExport">匯出計算 JSON</button></div>
+</div>

@@ -1,0 +1,30 @@
+<div id="bp" class="wrap" hidden>
+ <div id="bpError" role="alert"></div>
+ <div class="tTop">
+  <div class="tEntry"><input id="bpText" aria-label="訓練句子" spellcheck="false" value="下雨天，小明上學前會帶雨傘，再走到河畔。"><button id="bpExample">示例句</button><button id="bpCorpus">從語料取句</button></div>
+  <div class="scrubber"><span id="bpBase"></span><button id="bpStart">起點</button><input id="bpRange" aria-label="起始模型快照" type="range" min="0"><button id="bpEnd">最新</button><button id="bpPause" hidden>暫停</button></div>
+ </div>
+ <div class="bpControls">
+  <select id="bpMode" aria-label="損失範圍"><option value="mean">整句平均損失</option><option value="single">只計選中的答案</option></select>
+  <label>學習率 <select id="bpLR"><option>0.0001</option><option selected>0.0005</option><option>0.001</option><option>0.003</option><option>0.01</option></select></label>
+  <button id="bpReset">重設副本</button><span id="bpStep"></span>
+ </div>
+ <p id="bpWarn" role="status"></p>
+ <div id="bpValid">
+  <div class="bpTokens"><span>選正確答案</span><div id="bpStrip"></div></div>
+  <div class="bpLayout">
+   <section id="bpRail">
+    <div class="row"><h2>反向傳播</h2><span id="bpCount"></span></div>
+    <div id="bpSteps"></div>
+    <small>每步使用上方一句。從主模型複製權重，AdamW 動量由零開始。更改句子、損失範圍、學習率或快照會重設副本。</small>
+   </section>
+   <section id="bpMain">
+    <div class="row"><b id="bpTag"></b><div class="flex"><label for="bpDim">追蹤維度</label><select id="bpDim"></select></div></div>
+    <h2 id="bpTitle"></h2><p id="bpIntro"></p>
+    <div id="bpWork"></div>
+    <div class="tPager"><button id="bpPrev">← 上一步</button><span id="bpPart"></span><button id="bpNext" class="primary"></button></div>
+   </section>
+  </div>
+ </div>
+ <div class="row tBottom"><small>只在本機副本更新。頁首「儲存實驗」保留主模型。本頁可另行匯出計算紀錄。</small><button id="bpExport">匯出梯度 JSON</button></div>
+</div>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TinyGPT ｜本機訓練室</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#19273b;--fg:#263853;--muted:#586980;--line:#dbe3ec;--blue:#4055ce;--train:#415dda;--val:#c76924;--past:#7587a4;--bg:#f3f6fa;--mint:#047561}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit;min-width:0}
+button,select,input:not([type=range]),textarea{background:white;border:1px solid #cdd7e5;border-radius:8px;padding:7px 11px}
+button,select{cursor:pointer}button{font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover:not(:disabled){border-color:var(--blue);color:var(--blue);background:#f2f4ff}
+button:disabled,select:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a2b4ff;outline-offset:1px}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button.primary:hover:not(:disabled){color:white;background:#3047bc}
+button.flat{border:0;color:var(--blue);padding:4px;background:none;font-size:14px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{width:min(1440px,94%);margin:auto}
+header .wrap, .row, .flex,.logo{display:flex;align-items:center;gap:10px}
+header .wrap,.row{justify-content:space-between}
+header .wrap{padding:16px 0}.logo{font-size:21px;font-weight:650;letter-spacing:-.4px}.logo strong{font-size:23px}.logo span{font-size:18px;padding-left:14px;margin-left:4px;border-left:1px solid var(--line)}
+svg{vertical-align:middle;flex-shrink:0}
+.local{color:var(--mint);font-size:13px;margin-right:10px}
+.dot{display:inline-block;width:8px;height:8px;background:currentColor;border-radius:50%;margin-right:7px}
+main{display:grid;grid-template-columns:minmax(345px,33%) minmax(0,1fr);gap:20px;padding:22px 0 12px}
+section{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 9px #22345804;padding:21px 24px;min-width:0}
+#left{display:flex;flex-direction:column;gap:14px}
+.right{display:flex;flex-direction:column;gap:17px;min-width:0}
+h1,h2,h3,p{margin:0}h2{font-size:19px;font-weight:650;display:flex;align-items:center;gap:8px}h3{font-size:15px}h2 svg{color:var(--blue)}
+small,.sub,.label{font-size:13px;color:var(--muted)}.sub{font-size:14px}
+#source{width:100%;font-size:15px;background:#f7f9fd}
+#editor{display:flex;flex:1;min-height:236px;position:relative}
+textarea{width:100%;font-size:15px;line-height:1.9;padding:10px 13px;resize:vertical;color:#26364c;white-space:pre;overflow:auto;min-height:236px;background:#fafbfe}
+#replace{display:grid;grid-template-columns:1fr auto 1fr auto;gap:7px;align-items:center}#replace>*{font-size:14px;padding:6px 8px}#replace span{padding:0;color:var(--muted)}
+#count{font-variant-numeric:tabular-nums}
+.rule{border-top:1px solid var(--line);padding-top:16px;margin-top:1px}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.settings label{font-size:14px}.settings select,.settings input{width:100%;margin-top:4px}
+input[type=checkbox],input[type=range]{accent-color:var(--blue)}input[type=range]{cursor:pointer}
+.actions{display:flex;gap:8px}#run{font-size:16px;padding:11px;flex:1}
+#feedback{color:#a23e1c;font-size:14px;line-height:1.4}
+#feedback:empty{display:none}
+.flag{font-size:13px;font-weight:550;color:var(--mint);display:inline-flex;align-items:center;background:#e6f6f1;padding:4px 10px;border-radius:6px}
+.flag.busy{background:#edf0ff;color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 10px;gap:10px}
+.stats b{display:block;font-size:clamp(20px,2vw,26px);font-weight:620;font-variant-numeric:tabular-nums;line-height:1.45}
+.stats span{font-size:13px;color:var(--muted)}
+.stats i,.legend i{vertical-align:middle;display:inline-block;width:15px;height:3px;background:var(--train);margin-right:6px;border-radius:1px}
+.stats i.val{background:repeating-linear-gradient(to right,var(--val),var(--val) 5px,transparent 5px,transparent 8px)}
+.stats em{font-size:15px;color:var(--muted);font-style:normal;font-weight:400}
+canvas{width:100%;height:187px;display:block}
+#chartMeta{margin-top:5px;font-size:13px;color:var(--muted)}
+#scrub{display:flex;align-items:center;gap:12px;font-size:13px;margin:8px 0}#scrub input{flex:1}
+[hidden]{display:none!important}
+#predict{flex:1}
+#query{display:flex;gap:9px;margin-top:13px}#prompt{flex:1;font-size:16px;font-weight:550}
+#prompts{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 14px}#prompts button{font-size:13px;padding:3px 10px;border:0;background:#eef2f8;color:#445877}#prompts button.chosen{background:#e7ecff;color:#3249b3}
+#compare{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:12px}
+.legend{font-size:13px;color:var(--muted)}.legend i{width:10px;height:10px;border-radius:2px}
+.legend .old{background:var(--past);margin-left:12px}
+#bars{display:grid;gap:6px;margin:8px 0}
+.rank{display:grid;grid-template-columns:2.6em 1fr 63px;align-items:center;gap:8px}
+.rank button{padding:2px 0;color:#253b87;font-size:16px;background:#f1f4ff;border:0;min-height:34px}
+.rank .tracks{display:grid;gap:4px}.track{background:#f1f4f8;border-radius:3px;height:7px;overflow:hidden}
+.fill{height:100%;background:var(--train);border-radius:3px}.fill.old{background:var(--past)}
+.numbers{font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums;text-align:right;color:var(--blue);font-weight:580}
+.numbers div:last-child{color:#586980;font-weight:400}
+.sentence{font-size:16px;min-height:30px;overflow-wrap:anywhere;margin:5px 0 12px;line-height:1.65}
+.sentence b{font-weight:620;color:var(--blue)}#pastText b{color:#586980}
+.versions{padding-left:20px;border-left:1px solid var(--line)}
+#newText{font-size:18px}#newText b{background:#edf1ff}
+#warning{font-size:14px;color:#965017}
+#temp{width:96px}#generation{margin-top:6px;border-top:1px solid var(--line);padding-top:10px}
+#sampled{margin-top:8px;font-size:17px;overflow-wrap:anywhere}#sampled b{color:var(--mint)}
+#tokens{font-size:13px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+footer{color:var(--muted);font-size:13px;padding:4px 0 22px}
+dialog{color:var(--ink);max-width:min(560px,92vw);border-radius:16px;border:1px solid var(--line);padding:25px;line-height:1.7}
+dialog::backdrop{background:#0d1b3690}dialog p{margin:12px 0}
+@media(min-width:1500px){canvas{height:225px}body{font-size:16px}}
+@media(max-width:1120px){main{grid-template-columns:340px minmax(0,1fr);gap:14px}section{padding:17px}.wrap{width:96%}#compare{gap:10px}.versions{padding-left:12px}.local{display:none}#predict .row{flex-wrap:wrap}.sentence{font-size:15px}.stats{gap:5px}.rank{gap:4px}}
+@media(max-width:900px){main{display:flex;flex-direction:column}.wrap{width:94%}#editor{min-height:180px}textarea{min-height:180px;height:180px}header .wrap{flex-wrap:wrap;gap:8px}#left{gap:10px}nav.flex{gap:6px}header button{padding:5px 9px;font-size:14px}.stats b{font-size:22px}}
+@media(max-width:570px){#compare{grid-template-columns:1fr}.versions{border:0;padding:0}#query,.row{flex-wrap:wrap}#query button{font-size:14px}.stats{grid-template-columns:1fr 1fr}#prompt{width:100%}.logo{font-size:18px}h2{font-size:18px}.logo span{font-size:17px}#temp{width:78px}#generation button{padding:6px 9px;font-size:14px}.flex{gap:6px}.stats b{font-size:20px}section{padding:15px}#chartMeta{font-size:12px}#scrub{flex-wrap:wrap}.right{gap:12px}main{padding-top:14px}}
+@media(min-width:901px) and (max-height:950px){
+ header .wrap{padding:9px 0}main{padding-top:12px;gap:14px}section{padding:14px 17px}
+ #left,.settings{gap:8px}.right{gap:12px}#editor,textarea{min-height:155px}
+ .stats{margin:8px 0 4px}.stats b{font-size:22px}canvas{height:clamp(113px,calc(100vh - 675px),180px)}
+ #scrub{margin:3px 0}#query{margin-top:8px}#compare{margin-top:8px}#prompts{margin:6px 0 8px}
+ #bars{gap:3px;margin:4px 0}.rank button{min-height:30px}.numbers{line-height:1.22}
+ .rule{padding-top:9px}.sub{font-size:13px}#generation{padding-top:7px}
+ button,select,input:not([type=range]){padding:5px 9px}#run{padding:8px}
+}
+#warning,#feedback,#prompts button{overflow-wrap:anywhere}
+/*EMBEDCSS*/
+/*ATTCSS*/
+/*TFCSS*/
+/*BPCSS*/
+/*GENCSS*/
+</style>
+<header><div class="wrap">
+<div class="logo"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#4055ce"/><path d="M9 11h18M18 11v15M10 18h4m8 0h4M10 24h4m8 0h4" stroke="white" stroke-width="3" stroke-linecap="round"/></svg><strong>TinyGPT</strong><span id="pageTitle">本機訓練室</span></div>
+<nav class="flex"><span class="local"><i class="dot"></i>離線運算</span><button id="switchPage">詞嵌入實驗室 →</button><button id="goAtt">注意力實驗室 →</button><button id="goTf">Transformer →</button><button id="goBP">反向傳播 →</button><button id="goGen">文本生成 →</button><button id="guide">實驗指南</button><button id="open">載入實驗</button><button id="save">儲存實驗</button></nav>
+</div></header>
+<!--EMBED-->
+<!--ATTENTION-->
+<!--TF-->
+<!--BP-->
+<!--GEN-->
+<main class="wrap" id="trainingPage">
+<section id="left">
+<div class="row"><h2><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 4H4v16h16v-9M9 15l4-1 9-9-3-3-9 9z"/></svg>訓練語料</h2><button id="import" class="flat">匯入 TXT</button></div>
+<select id="source" aria-label="選擇範例語料"><option value="full">校園生活與天氣</option><option value="rain">雨天帶甚麼？</option><option value="food">我最愛吃的水果</option><option value="ratio">四句實驗 · 哪個字出現得多？</option><option value="empty">自訂語料</option></select>
+<div class="row"><small id="count"></small><button class="flat" id="download">匯出 TXT</button></div>
+<div id="editor"><textarea id="corpus" spellcheck="false" wrap="off" aria-label="訓練語料，每行一句" placeholder="每行輸入一句，例如「小明喜歡吃蘋果。」"></textarea></div>
+<div id="replace"><input id="find" aria-label="尋找" value="雨傘" placeholder="尋找"><span>→</span><input id="to" aria-label="替換文字" value="雨衣" placeholder="替換成"><button id="change">全部替換</button></div>
+<p class="sub" id="editNote">每行一句，最多 47 個字元。試把「雨傘」換成「雨衣」，再比較接寫結果。</p>
+<div class="row rule"><h2>訓練設定</h2><button id="defaults" class="flat">恢復設定</button></div>
+<div class="settings">
+<label>訓練步數<input id="steps" type="number" min="1" max="3000" value="360"></label>
+<label>學習率<select id="lr"><option>0.001</option><option selected>0.003</option><option>0.005</option></select></label>
+<label>隨機種子<input id="seed" type="number" min="0" max="999999" value="42"></label>
+<label>訓練速度<select id="speed"><option value="170">課堂慢速</option><option value="0">全速運算</option></select></label>
+</div>
+<p class="sub">每次從隨機權重開始。固定種子和設定，較容易比較改動語料的影響。</p>
+<div id="feedback" role="status"></div>
+<div class="actions"><button id="run" class="primary">▶　開始訓練</button><button id="pause" disabled>暫停</button><button id="stop" hidden>結束</button></div>
+</section>
+<div class="right">
+<section id="training">
+<div class="row"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M6 7l5 7 4-3 6 6"/></svg>訓練過程</h2><span class="flag" id="state" role="status">已載入示例</span></div>
+<div class="stats">
+<div><span>訓練步數</span><b id="step"></b></div>
+<div><span><i></i>訓練損失</span><b id="loss"></b></div>
+<div><span><i class="val"></i>驗證損失</span><b id="valid"></b></div>
+<div><span>訓練用時</span><b id="time"></b></div>
+</div>
+<canvas id="chart" aria-label="橫軸是訓練步數，縱軸是平均交叉熵損失"></canvas>
+<div id="scrub" hidden><span>回看步數</span><input type="range" id="timeline" min="0" max="1" aria-label="選擇訓練快照"><span id="chosen"></span><button class="flat" id="latest">回到最新</button></div>
+<div id="chartMeta"></div>
+</section>
+<section id="predict">
+<div class="row"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 5h18v13H10l-5 4v-4H3zM7 10h10m-10 4h6"/></svg>即時預測</h2><select id="compareWith" aria-label="對照權重"><option value="start">對照本輪起點</option><option value="previous">對照上一輪</option></select></div>
+<div id="query"><input id="prompt" value="下雨天，小明出門前會帶" placeholder="輸入句子開頭" maxlength="47" aria-label="預測提示" spellcheck="false"><button id="auto">從語料取句</button></div>
+<div id="prompts"></div><div id="warning" role="status"></div>
+<div id="compare">
+<div><h3>下一字機率 <span class="legend"><i></i>目前<i class="old"></i><span id="refName">起點</span></span></h3><div id="bars"></div><small>顯示目前前三名及對照首選，重複時補上第四名。點字再預測。</small></div>
+<div class="versions"><h3 id="pastLabel">起點接寫</h3><p id="pastText" class="sentence"></p><h3 id="newLabel">目前接寫</h3><p id="newText" class="sentence"></p><small>每步選機率最高的詞元，最多接寫 16 個。「—」表示無法比較，␣ 表示空格。</small></div>
+</div>
+<div id="generation"><div class="row"><div class="flex"><label for="temp">抽樣溫度</label><input id="temp" type="range" min=".2" max="1.8" value="1" step=".1"><output id="tempVal">1.0</output></div><button id="sample">隨機接寫</button></div><div id="sampled" aria-live="polite"></div></div>
+</section>
+</div></main>
+<footer class="wrap row"><span id="footer"></span><span>語料與權重只在本機處理。關閉頁面前請儲存實驗。</span></footer>
+<input id="txtFile" type="file" accept=".txt,text/plain" hidden><input id="modelFile" type="file" accept=".json,application/json" hidden>
+<dialog id="help"><div class="row"><h2>實驗指南</h2><button id="close">關閉</button></div>
+<p><b>文本生成</b>　按「下一步」依次查看模型、溫度、Top-K、Top-P 和抽樣。滑動下方抽樣數，觀察區間。按「生成一個詞元」才會把選中的字接到前文。點擊生成的字可退回當時重選。「匯出生成紀錄」包含輸入和各步機率。</p>
+<p><b>反向傳播</b>　輸入一句話，點選正確答案，從交叉熵追蹤梯度到嵌入表。副本會自動試算一次更新，最後一步可以繼續更新。主模型和訓練語料不受影響。</p>
+<p><b>Transformer</b>　點選一句話的任一位置，用該位置及以前的詞元逐步預測下一字。按色格查看各維度。輸出頁可切換原始詞表及接寫模式。「語意距離從哪裏來？」會比較兩句話最後一個詞元的向量。</p>
+<p><b>注意力實驗室</b>　按熱圖中的格子選取查詢和來源。從 Q、K、V 開始，按「計算點積」逐步查看縮放、遮罩、權重和加權求和。換一個頭，看看同一句話的分配有何改變。</p>
+<p><b>詞嵌入實驗室</b>　先選「傘」與「巾」，在「向量距離」比較起點及最新權重，再到「近鄰與預測」查原句。若要觀察更多中間步驟，可到訓練頁重訓，再切回實驗室。</p>
+<p><b>1　觀察原模型。</b> 首次開啟時載入已完成的 PyTorch 示例。輸入「下雨天，小明出門前會帶」，看看模型接寫甚麼。</p>
+<p><b>2　改變一個詞。</b> 在左方按「全部替換」，將雨傘改成雨衣。按「開始訓練」，觀察新模型如何逐步學會句式。兩件物品的首字都是「雨」，可在提示末尾加「雨」來比較第二個字。</p>
+<p><b>3　公平比較。</b> 首次載入的 PyTorch 模型與網頁版分批方式不同。若要比較資料的影響，先在瀏覽器跑一次原語料，再固定步數、種子和學習率跑改寫版。對照欄選「上一輪」。</p>
+<p><b>進階實驗</b>　選「四句實驗」，先訓練一次，再手動把兩個「傘」改為「衣」並重訓。兩輪都有相同的字，只有出現次數改變。比較「小明帶雨」之後兩個字的機率。</p>
+<p><b>4　看變化。</b> 訓練中可暫停，拖動「回看步數」回到較早步數。機率條使用溫度 1。抽樣溫度只影響下方的隨機接寫，並不改變權重。</p>
+<p><b>5　理解損失。</b> 每一步隨機抽取 8 句並更新權重。語料達 10 句時，最多抽出 10% 作驗證，只選不重複且字元均留在訓練集的句子。兩條曲線各用最多 40 句固定樣本估計。重複句會保留在訓練集。驗證損失上升時可回看較早的權重。</p>
+<p><b>6　保留成果。</b> 儲存實驗會下載 JSON，包含本輪實際語料、設定、起點和所選權重及損失曲線。載入後可比較起點和儲存時的預測，重新訓練會由第 0 步開始。編輯後未訓練的文字可另行匯出 TXT。這個小模型只學所提供的字和句式。</p>
+</dialog>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+/*SHARED*/
+/*APP*/
+</script></html>

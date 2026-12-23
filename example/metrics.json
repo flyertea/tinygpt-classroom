@@ -1,0 +1,119 @@
+{
+  "params": 123034,
+  "seed": 42,
+  "device": "cpu",
+  "vocab": 154,
+  "train_lines": 1782,
+  "valid_lines": 174,
+  "target": 600,
+  "best_step": 600,
+  "history": [
+    {
+      "step": 0,
+      "train": 5.03166,
+      "valid": 5.03288
+    },
+    {
+      "step": 30,
+      "train": 1.18686,
+      "valid": 1.2081
+    },
+    {
+      "step": 60,
+      "train": 0.62933,
+      "valid": 0.63673
+    },
+    {
+      "step": 90,
+      "train": 0.52897,
+      "valid": 0.5292
+    },
+    {
+      "step": 120,
+      "train": 0.50547,
+      "valid": 0.51143
+    },
+    {
+      "step": 150,
+      "train": 0.50607,
+      "valid": 0.50222
+    },
+    {
+      "step": 180,
+      "train": 0.48801,
+      "valid": 0.50224
+    },
+    {
+      "step": 210,
+      "train": 0.48995,
+      "valid": 0.49177
+    },
+    {
+      "step": 240,
+      "train": 0.48593,
+      "valid": 0.48686
+    },
+    {
+      "step": 270,
+      "train": 0.48752,
+      "valid": 0.4905
+    },
+    {
+      "step": 300,
+      "train": 0.48579,
+      "valid": 0.48915
+    },
+    {
+      "step": 330,
+      "train": 0.4802,
+      "valid": 0.48627
+    },
+    {
+      "step": 360,
+      "train": 0.48449,
+      "valid": 0.48498
+    },
+    {
+      "step": 390,
+      "train": 0.48197,
+      "valid": 0.48663
+    },
+    {
+      "step": 420,
+      "train": 0.48438,
+      "valid": 0.48095
+    },
+    {
+      "step": 450,
+      "train": 0.47968,
+      "valid": 0.48394
+    },
+    {
+      "step": 480,
+      "train": 0.47801,
+      "valid": 0.48794
+    },
+    {
+      "step": 510,
+      "train": 0.48056,
+      "valid": 0.48678
+    },
+    {
+      "step": 540,
+      "train": 0.48646,
+      "valid": 0.48508
+    },
+    {
+      "step": 570,
+      "train": 0.48139,
+      "valid": 0.48295
+    },
+    {
+      "step": 600,
+      "train": 0.48033,
+      "valid": 0.47824
+    }
+  ],
+  "torch": "2.10.0",
+  "seconds": 3.56
+}

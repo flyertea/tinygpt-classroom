@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TinyGPT 語言模型實驗室</title>
+<style>
+*{box-sizing:border-box}body{--ink:#102f41;--green:#00685e;--orange:#a64218;--line:#c9d8d8;margin:0;font:17px/1.6 "PingFang TC","Microsoft JhengHei",sans-serif;background:#f4f7f5;color:var(--ink)}main,header>div{width:min(1120px,92%);margin:auto}header{background:#103447;color:white}header>div{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:20px}strong{font-size:25px;font-weight:700;letter-spacing:.5px}header span{color:#b3eadd;font-size:15px}nav,.row,.line{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.row{justify-content:space-between}nav{border-bottom:1px solid var(--line);gap:30px;margin-bottom:28px}button,select,input{font:inherit;color:inherit}button,select{padding:8px 15px;background:white;border:1px solid #b9cdca;border-radius:7px;cursor:pointer}button:hover{border-color:var(--green);background:#eaf6f2}button:disabled{opacity:.45;cursor:default}nav button{padding:17px 0 13px;background:none;border:0;border-radius:0;border-bottom:3px solid transparent;font-weight:bold}nav button[aria-selected=true]{color:var(--green);border-color:var(--green)}h1{font-size:clamp(27px,3.2vw,39px);margin:8px 0;line-height:1.3}h2{font-size:21px;margin:0 0 12px}p{margin:6px 0 18px}.small,small,footer{font-size:15px;color:#486575}.small{margin:6px 0}button.primary{background:var(--green);color:white;border-color:var(--green)}.split{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin:24px 0}article{min-width:0;background:white;border:1px solid #d8e1df;border-radius:12px;padding:24px}.presets button{padding:5px 10px;font-size:15px}.presets{gap:8px}#prompt{display:block;width:100%;font-size:22px;margin:12px 0;padding:11px;border:1px solid #91b0ad;border-radius:7px}input[type=range]{width:120px;accent-color:var(--green);vertical-align:middle}.sentence{font-size:26px;font-weight:bold;margin:12px 0;min-height:88px;overflow-wrap:anywhere}.sentence span{color:var(--green);background:#daf3ea}#msg{color:var(--orange);min-height:25px}.candidate{display:grid;grid-template-columns:68px 1fr 78px;gap:12px;align-items:center;padding:7px 0}.track{background:#eef3f2;border-radius:4px;height:14px;overflow:hidden}.bar{background:#138a7c;height:100%}.candidate output{text-align:right;font:16px Menlo,monospace}.candidate button{font-size:18px;padding:4px;background:#e3f5ee;color:#05594f;border:0;font-weight:bold}.candidate button:hover{background:#bce4d8}.candidate button.stop{font-size:14px}.tokens{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.tokens span{background:#e7eef5;display:grid;text-align:center;padding:6px;min-width:37px;border-radius:4px}.tokens span.new{background:#d4f1e6}.tokens small{font:12px Menlo,monospace;color:#46616d}.divider{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}.note{color:#346073;border-left:3px solid #158575;padding:0 15px;margin:18px 0}footer{margin:30px 0 20px;border-top:1px solid var(--line);padding-top:15px}canvas{width:100%;height:310px}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:right;padding:5px;border-bottom:1px solid #dce6e2}th:first-child,td:first-child{text-align:left}#progress{width:100%;accent-color:#007467}details{border-top:1px solid #cadad5;padding:12px 0}summary{cursor:pointer;color:var(--green);font-weight:bold}code{color:#00685e}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f0b356}
+@media(max-width:800px){.split{grid-template-columns:1fr}article{padding:16px}header>div{flex-wrap:wrap;gap:2px;padding:10px 0}nav{gap:18px}nav button{font-size:15px}button,select{padding:7px 11px}.candidate{gap:6px}.sentence{font-size:23px;min-height:50px}body{font-size:16px}header span{font-size:13px}}
+</style>
+<header><div><strong>TinyGPT　語言模型實驗室</strong><span id="spec"></span></div></header>
+<main>
+<nav><button aria-selected="true">01　預測下一字</button><button>02　訓練紀錄</button><button>03　動手實驗</button></nav>
+<section>
+<div class="row"><h1>小明出門前會帶甚麼？</h1><select id="model" aria-label="權重"><option value="best">訓練後</option><option value="initial">訓練前</option></select></div>
+<p>先猜下一個字，再切換天氣，看看同一句話的開頭怎樣影響模型的預測。</p>
+<div class="split">
+<article>
+<h2>輸入上文</h2>
+<div class="line presets" id="presets"></div>
+<input id="prompt" aria-label="輸入上文" maxlength="47" autocomplete="off" spellcheck="false">
+<label>溫度 <input type="range" id="temp" min="0.2" max="1.8" value="1" step="0.1">　<output id="degree"></output></label>
+<div class="small">溫度越低，抽中高機率詞元的機會通常越大。</div>
+<div class="divider"><div class="row"><b>模型接寫</b><small id="count"></small></div>
+<div id="sentence" class="sentence" aria-live="polite"></div>
+<div class="line"><button id="one" class="primary">抽取一個詞元</button><button id="finish">接寫整句</button><button id="back">退一步</button><button id="clear">重設</button></div>
+<div class="small" id="msg" role="status"></div></div>
+</article>
+<article><h2 id="cand">下一個詞元的機率</h2><div id="bars"></div>
+<p class="small" id="hint">按候選字可指定下一步。只列出首五名，抽樣時使用整個可用詞表。</p>
+<div class="divider"><b>詞元與編號</b><div id="tokens" class="tokens"></div><small>藍色是提示，綠色是接寫。這個模型把一個字或標點當作一個 token。</small></div>
+</article></div>
+<p class="note">試試「放學後，」和「今天，小安在電腦室」。模型只學過這份短句語料，遇上詞表以外的字會提示你修改。</p>
+</section>
+<section hidden>
+<h1>模型學了多少？</h1>
+<p id="desc"></p>
+<div class="split" style="grid-template-columns:unset" id="chartbox">
+<article><div class="row"><h2>交叉熵損失（越低越好）</h2><div class="line"><b style="color:#00685e">實線　訓練</b><b style="color:#aa4218">虛線　驗證</b></div></div>
+<canvas id="curve" aria-label="實際訓練和驗證損失曲線"></canvas>
+<div class="row"><b id="score"></b><button id="replay">重播訓練紀錄</button></div>
+<input type="range" id="progress" aria-label="顯示至第幾個紀錄點" min="0">
+<div class="small">拖動滑桿檢查每個紀錄點。這裏重播的是已完成的訓練，預測頁可切換起始與最佳權重。</div></article>
+</div>
+<article><h2>怎樣讀這幅圖？</h2><p>每次模型猜下一字時，損失會衡量它分給正確答案的機率。猜得愈有把握卻猜錯，損失就愈高。訓練集用來調整權重，驗證集用來比較不同步數的表現。</p><p id="bestnote"></p><details><summary>查看全部紀錄</summary><table><thead><tr><th>步數</th><th>訓練損失</th><th>驗證損失</th></tr></thead><tbody id="rows"></tbody></table></details></article>
+</section>
+<section hidden><h1>三個課堂實驗</h1>
+<p>用紙筆記下觀察，完成後再展開討論提示。</p>
+<article><h2>1　固定句尾，改變天氣</h2><p>選「訓練後」，把溫度調至 1.0。依次選下雨天、大晴天、寒冷天、大風天。記錄每次排第一的字和機率。再切換至「訓練前」比較。</p>
+<details><summary>為甚麼要保持句尾相同？</summary>四句都以「會帶」結尾。若只統計「帶」之後最常出現的字，四次都會得到同一個答案。模型還能利用前面的天氣資訊。語料特意設定了天氣與物品的配對，現實生活還有其他合理選擇。</details>
+<h2 class="divider">2　同一句話，有多少種接法？</h2><p>選「電腦室」，分別把溫度設為 0.3 和 1.5。每次按「接寫整句」後按「重設」，各做五次。比較不同結果的數量和不通順的例子。</p>
+<details><summary>溫度會改變權重嗎？</summary>不會。溫度改變抽樣時各個詞元的機率分佈。五次抽樣只是一個小實驗，多做幾次可能有不同結果。</details>
+<h2 class="divider">3　在本機重新訓練</h2><p>打開已解壓的專案資料夾。Mac 可雙擊 <code>Start.command</code>，或在已安裝依賴的 Python 環境執行 <code>python experiment.py --steps 60</code>。再訓練 600 步，比較兩次的驗證損失。</p>
+<details><summary>如何改變學習材料？</summary>複製一份專案，在 train.txt 加入自己寫的校園短句，每行一句，不重複。保持 valid.txt 和 test.txt 不變，避免把答案寫入訓練集。再次啟動，訓練完成後會打開新的實驗頁。原來的網頁保留原來的權重。</details>
+</article></section>
+<footer>本機離線推論　 /　 使用 PyTorch 訓練的微型 GPT。所有文字留在瀏覽器內。此頁只做預測，重新訓練請使用專案中的 Python 程式。</footer></main>
+<script>
+const cfg=/*DATA*/;
+/*ENGINE*/
+const $=s=>document.querySelector(s), byId=id=>document.getElementById(id);
+let ids=[],added=[],probs=[],unknown=[],timer;
+const promptBox=$('#prompt');
+$('#spec').textContent=cfg.params.toLocaleString('en-US')+' 個參數　 /　 '+cfg.layers+' 層　 /　 每層 '+cfg.heads+' 個注意力頭';
+$('#model').options[0].textContent='訓練後　最佳第 '+cfg.best_step+' 步';
+function add(parent,type,t){let x=document.createElement(type);x.textContent=t;parent.append(x);return x}
+const defaultPrompts=['下雨天','大晴天','寒冷天','大風天'].map(t=>[t,t+'，小明出門前會帶']).concat([['電腦室','今天，小安在電腦室'],['放學後','放學後，']]);
+for(let [n,p] of defaultPrompts){
+ let b=add($('#presets'),'button',n);b.onclick=()=>{promptBox.value=p;reset()};
+}
+function reset(){added=[];ids=[1,...Array.from(promptBox.value,c=>words.indexOf(c))];unknown=[...new Set(Array.from(promptBox.value).filter(c=>!words.includes(c)))];render()}
+function render(){
+ const seq=ids.concat(added),bad=unknown.length>0,ended=seq.at(-1)===2,full=seq.length>cfg.context;
+ const stopped=bad||ended||full;
+ $('#degree').textContent=(+$('#temp').value).toFixed(1);
+ $('#msg').textContent=bad?'詞表未收錄「'+unknown.join('、')+'」，請換字或改用例句。':ended?'抽到結尾詞元，本句結束。':full?'已達上下文長度上限。':'';
+ $('#one').disabled=$('#finish').disabled=stopped;$('#back').disabled=!added.length;
+ $('#count').textContent='新增 '+added.length+' 個詞元';
+ $('#sentence').textContent=promptBox.value;add($('#sentence'),'span',added.map(i=>words[i]).join(''));
+ $('#tokens').replaceChildren();seq.slice(1).forEach((id,i)=>{let el=add($('#tokens'),'span',id<0?'?':words[id]);add(el,'small',id<0?'未知':id);if(i>=ids.length-1)el.className='new'});
+ $('#bars').replaceChildren();
+ $('#hint').hidden=stopped;
+ if(stopped){add($('#bars'),'p',bad?'修改輸入後即可預測。':'按「退一步」可查看上一次的候選字。');return}
+ probs=nextToken(seq,+$('#temp').value);
+ const top=probs.map((_,i)=>i).sort((a,b)=>probs[b]-probs[a]).slice(0,5);
+ for(const id of top){
+  let row=add($('#bars'),'div','');row.className='candidate';let b=add(row,'button',id===2?'結尾':words[id]);
+  if(id===2)b.className='stop';b.onclick=()=>{added.push(id);render()};
+  let t=add(row,'div','');t.className='track';let fill=add(t,'div','');fill.className='bar';fill.style.width=(100*probs[id])+'%';
+  add(row,'output',probs[id]<0.00005?'<0.01%':(100*probs[id]).toFixed(2)+'%');
+ }
+}
+function sample(p){let r=Math.random();for(let i=0;i<p.length;i++){r-=p[i];if(r<0)return i}return 2}
+$('#one').onclick=()=>{added.push(sample(probs));render()};
+$('#finish').onclick=()=>{while(added.at(-1)!==2&&ids.length+added.length<=cfg.context){added.push(sample(nextToken(ids.concat(added),+$('#temp').value)))}render()};
+$('#clear').onclick=reset;$('#back').onclick=()=>{added.pop();render()};
+$('#model').onchange=()=>{weights=models[$('#model').value];reset()};$('#temp').oninput=render;promptBox.oninput=reset;
+promptBox.value=defaultPrompts[0][1];reset();
+const log=cfg.history,slider=$('#progress');slider.max=slider.value=log.length-1;slider.value=log.length-1;
+$('#desc').textContent='訓練 '+cfg.train_lines+' 句，驗證 '+cfg.valid_lines+' 句。這次在 '+cfg.device.toUpperCase()+' 上完成 '+log.at(-1).step+' 步，訓練紀錄耗時 '+cfg.seconds+' 秒。';
+$('#bestnote').textContent='驗證損失由 '+log[0].valid+' 降至最低的 '+log.find(z=>z.step===cfg.best_step).valid+'（第 '+cfg.best_step+' 步）。訓練曲線使用固定的 '+Math.min(192,cfg.train_lines)+' 句，驗證曲線使用整個驗證集。';
+for(let r of log){let tr=add($('#rows'),'tr','');for(let k of ['step','train','valid'])add(tr,'td',r[k])}
+function plot(){
+ const c=$('#curve'),w=c.clientWidth,h=c.clientHeight;if(!w)return;
+ c.width=w*2;c.height=h*2;const g=c.getContext('2d');g.scale(2,2);g.font='14px sans-serif';
+ const n=+slider.value, max=Math.ceil(Math.max(...log.map(r=>Math.max(r.valid,r.train)))),x=i=>38+(w-68)*i/Math.max(1,log.at(-1).step),y=v=>h-35-(h-57)*v/max;
+ for(let j=0;j<=max;j++){g.fillStyle='#375665';g.fillText(j,10,y(j)+5);g.strokeStyle='#d8e2e2';g.beginPath();g.moveTo(35,y(j));g.lineTo(w-20,y(j));g.stroke()}
+ g.textAlign='center';for(let i=0;i<=4;i++){let step=Math.round(log.at(-1).step*i/4);g.fillText(step+' 步',x(step),h-8)}
+ for(let [field,color,dash] of [['train','#007467',[]],['valid','#b84d18',[6,5]]]){
+  g.beginPath();g.setLineDash(dash);g.lineWidth=3;g.strokeStyle=color;
+  log.slice(0,n+1).forEach(r=>g.lineTo(x(r.step),y(r[field])));g.stroke();g.fillStyle=color;g.beginPath();g.arc(x(log[n].step),y(log[n][field]),4,0,Math.PI*2);g.fill();
+ }
+ $('#score').textContent='第 '+log[n].step+' 步　訓練 '+log[n].train+'　驗證 '+log[n].valid;
+}
+slider.oninput=()=>{clearInterval(timer);plot()};$('#replay').onclick=()=>{clearInterval(timer);slider.value=0;plot();timer=setInterval(()=>{slider.value=+slider.value+1;plot();if(+slider.value===log.length-1)clearInterval(timer)},220)};
+const tabs=document.querySelectorAll('nav button');tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach((z,j)=>z.setAttribute('aria-selected',i===j));document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j);plot()});window.onresize=plot;
+</script></html>

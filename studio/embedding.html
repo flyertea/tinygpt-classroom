@@ -1,0 +1,77 @@
+<div class="wrap" id="lab" hidden>
+<div id="labError" role="alert"></div>
+<div class="labhead">
+ <div class="stages"><button id="tab0">01　詞嵌入</button><button id="tab1">02　向量距離</button><button id="tab2">03　近鄰與預測</button></div>
+ <div class="scrubber"><span id="labStatus"></span><button id="rewind">起點</button><input id="labRange" type="range" min="0" aria-label="回看本輪的權重"><button id="endStep">最新</button><button id="hold" hidden>暫停</button></div>
+</div>
+<section class="choice">
+ <div class="flex"><label>字 A　<select id="pickA"></select></label><label>字 B　<select id="pickB"></select></label><button id="swap" title="交換 A 和 B" aria-label="交換 A 和 B">⇄</button></div>
+ <p id="labTip"></p>
+ <button id="exportVec">匯出向量 CSV</button>
+</section>
+<div class="labpage" id="lesson0">
+<section>
+ <h2>一個字如何變成 64 個數？</h2>
+ <p>模型先把文字切成詞元（Token）。這個模型把每個字或標點當作一個詞元。點選下方的字，看看它的編號和向量。</p>
+ <div class="entry"><input id="labText" aria-label="拆解文字" maxlength="47" spellcheck="false"><button id="usePrompt">用預測提示</button></div>
+ <div id="strip"></div>
+ <small id="stripNote"></small>
+ <div id="lookup"></div>
+ <p><strong>詞嵌入（Embedding）</strong> 是模型為每個詞元學到的一串數。這串排好次序的數叫做向量。編號只用來查表，兩個編號相近的字，向量可以相距很遠。</p>
+ <details><summary>這些數從哪裏來？</summary><p>起初，模型用隨機小數填表。訓練時，模型用前文猜下一字，再根據正確字的機率計算損失。反向傳播算出各個參數如何影響損失，最佳化器再調整參數，當中包括這張表。第 1 維沒有預設「天氣」等固定意思。</p><p id="storage"></p></details>
+</section>
+<section>
+ <div class="row"><h2 id="gridTitle"></h2><span class="key">負 <i></i> 正</span></div>
+ <p>每格是一個維度，從左至右、逐行排列。顏色越深，數值離 0 越遠。點一格查看計算。</p>
+ <div id="matrix"></div>
+ <div class="readout" id="picked"></div>
+ <details open><summary>同一個字出現在不同位置，輸入會變嗎？</summary>
+ <p>模型把詞元向量和位置向量逐項相加，再交給第一層 Transformer。起點佔位置 0，正文由位置 1 開始。</p>
+ <div id="addition"></div><small id="positionTip"></small></details>
+</section>
+</div>
+<div class="labpage" id="lesson1" hidden>
+<section>
+ <div class="row"><h2>兩支箭頭，兩種比較</h2><select id="space" aria-label="向量來源"><option value="real">真實向量</option><option value="demo">二維練習</option></select></div>
+ <p id="plotHint"></p>
+ <div class="axisPick" id="axes"><label>橫軸 <select id="dx"></select></label><label>縱軸 <select id="dy"></select></label></div>
+ <div id="play" hidden><div class="stages"><button id="parallel">同方向</button><button id="orthogonal">直角</button><button id="opposite">反方向</button></div>
+ <div class="axisPick"><label>B 的 x <input id="bx" type="range" min="-8" max="8" step="1" value="6"></label><label>B 的 y <input id="by" type="range" min="-8" max="8" step="1" value="8"></label></div></div>
+ <svg id="plane" viewBox="0 0 400 320" role="img" aria-label="從原點畫出兩個向量，用虛線連接終點"></svg>
+ <div id="coords"></div><p id="planeText"></p>
+</section>
+<section>
+ <h2 id="mathTitle"></h2>
+ <div class="metrics"><div>歐氏距離<b id="dist"></b><small id="dist0"></small></div><div>餘弦相似度<b id="similar"></b><small id="similar0"></small></div><div>夾角<b id="angle"></b><small id="angle0"></small></div></div>
+ <h3>① 歐氏距離量度兩個終點有多遠</h3>
+ <p>每一維先相減，再把差平方、加總、開平方根。Σ 表示把各維的結果加起來。兩個向量完全相同時，距離是 0。</p>
+ <div class="readout" id="sumSq"></div>
+ <h3>② 餘弦相似度比較方向</h3>
+ <p>夾角是兩支箭頭從同一原點出發時形成的角。相似度在同方向是 1，垂直是 0，反方向是 −1。內積是對應的數相乘再加總，向量長度是箭頭終點到原點的距離。</p>
+ <div class="readout" id="cosMath"></div>
+ <details><summary>逐項驗算每一維</summary>
+ <div class="tableScroll"><table><thead><tr><th>維</th><th>A</th><th>B</th><th>差的平方</th><th>乘積</th></tr></thead><tbody id="parts"></tbody></table></div></details>
+</section>
+</div>
+<div class="labpage" id="lesson2" hidden>
+<section>
+ <div class="row"><h2>哪些字的向量最像 A？</h2><select id="measure" aria-label="近鄰排序"><option value="cos">餘弦相似度</option><option value="dist">歐氏距離</option></select></div>
+ <p id="neighborHint"></p>
+ <div id="neighbors"></div>
+ <div id="pairRank" class="readout"></div>
+ <h3>在語料中找線索</h3><p>看看兩個字前後有甚麼相似之處。相似的用法有機會產生相似的向量，但不能單靠距離判斷字義。</p>
+ <div id="examples"></div>
+</section>
+<section>
+ <h2>向量最相似，就會接在後面嗎？</h2>
+ <p>左邊只比較輸入表中的向量。這裏把整段前文送入模型，透過注意力和其他層計算分數，再用 Softmax 把候選分數換成機率。</p>
+ <label for="prefix">前文，末尾會自動加上 A</label>
+ <div class="entry"><input id="prefix" maxlength="46" aria-label="字 A 之前的前文"><button id="restoreContext">用語料原句</button></div>
+ <div id="context"></div>
+ <div id="probs"></div>
+ <div id="nextNote" class="readout"></div>
+ <details><summary>機率如何算出來？</summary><p>對每個可選的下一字，把它的分數 z 轉成正數 exp(z)，再除以所有候選的 exp(z) 總和。這裏溫度為 1，保留句子結尾，排除填充、開頭及未知符號。</p><div class="readout" id="probMath"></div></details>
+</section>
+</div>
+<div class="row labfoot"><small id="labInfo"></small><button id="nextLesson" class="primary"></button></div>
+</div>

@@ -1,0 +1,45 @@
+<div class="wrap" id="att" hidden>
+ <div id="attError" role="alert"></div>
+ <div class="att-top">
+  <div class="att-entry"><input id="attText" aria-label="輸入句子" spellcheck="false" maxlength="47"><button id="attPreset">示例句</button><button id="attPrompt">用提示</button></div>
+  <div class="att-select">
+   <select id="attLayer" aria-label="Transformer 層"><option value="0">第 1 層</option><option value="1">第 2 層</option></select>
+   <select id="attHead" aria-label="注意力頭"><option value="0">頭 1</option><option value="1">頭 2</option><option value="2" selected>頭 3</option><option value="3">頭 4</option></select>
+  </div>
+  <div class="scrubber"><span id="attStep"></span><button id="attStart">起點</button><input type="range" min="0" id="attRange" aria-label="回看權重"><button id="attEnd">最新</button><button id="attPause" hidden>暫停</button></div>
+ </div>
+ <p id="attWarning" role="status"></p>
+ <div id="attPanels">
+  <section id="attLeft">
+   <div class="row"><h2>自注意力熱圖</h2><span class="att-key">0 <i></i> 100%</span></div>
+   <p>每一橫行代表一個查詢位置 Q。點選格子，查看該位置分給上方字詞的權重。斜紋代表不能看見的未來。</p>
+   <div class="att-scroll" id="mapScroll"><div id="attMap" aria-label="各位置的注意力權重"></div></div>
+   <div class="att-pair">
+    <label class="qcol">Q　查詢 <select id="attQ"></select></label>
+    <span>→</span>
+    <label class="kcol">K / V　來源 <select id="attK"></select></label>
+    <b id="attPct"></b>
+   </div>
+   <div id="attSummary"></div>
+   <div class="att-note" id="attNote"></div>
+  </section>
+  <section id="attRight">
+   <div id="attTabs" aria-label="計算步驟">
+    <button>1　Q K V</button><button>2　點積</button><button>3　遮罩</button><button>4　權重</button><button>5　輸出</button>
+   </div>
+   <div id="attStage">
+    <h2 id="attHeading"></h2><p id="attExplain"></p>
+    <div id="attContent"></div>
+   </div>
+   <div class="row att-nav"><button id="attPrev">← 上一步</button><span id="attCount"></span><button class="primary" id="attNext"></button></div>
+  </section>
+ </div>
+ <div class="row att-bottom"><small>資料來自目前模型的前向計算。位置 0 是開頭詞元。畫面顯示近似值，計算使用原始數據。</small><button id="attExport">匯出本層此頭的 JSON</button></div>
+ <details class="att-try">
+  <summary>課堂挑戰　先猜結果，再動手驗證</summary>
+  <p>① 使用示例句，選「帶」作查詢，點它後面的「雨」。第 3 步的分數和第 4 步的權重各是多少？再將句尾「雨傘」改為「水壺」，比較「帶」所在的一行。</p>
+  <p>② 維持第 1 層和相同的句子，從頭 3 換到頭 2。哪個頭分配的權重比較平均？注意力頭的編號沒有預先指定的語言功能。</p>
+  <p>③ 點左上角開頭詞元的格子。只有一個可見位置時，為甚麼無論分數多小，權重都是 100%？</p>
+  <p>④ 切到訓練頁重訓，在同一分頁返回這裏，按「暫停」拖動滑桿。示例及載入的檔案只有起點和儲存時的權重，現場訓練會保留多組快照。</p>
+ </details>
+</div>
